@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TN CS Foundations - Interactive CLI Sandbox</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col antialiased">
+
+    <!-- Top Bar -->
+    <header class="bg-slate-900 border-b border-slate-800 px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+            <div class="bg-emerald-600/20 text-emerald-400 p-2 rounded-lg border border-emerald-500/20">
+                <i class="fa-solid fa-terminal"></i>
+            </div>
+            <div>
+                <h1 class="text-base font-bold text-white tracking-wide">TN CSF: Command Line Sandbox</h1>
+                <p class="text-[10px] text-slate-400 font-mono">Standard 16.3 Compliant • Web Safe Shell</p>
+            </div>
+        </div>
+        <div class="flex items-center space-x-2">
+            <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="text-xs text-emerald-400 font-mono">Online & Safe</span>
+        </div>
+    </header>
+
+    <!-- Main Content Split Workspace -->
+    <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+        
+        <!-- Left Side: Interactive Lab Instructions & Scavenger Hunt -->
+        <div class="w-full lg:w-96 bg-slate-900/50 border-r border-slate-800 p-6 flex flex-col justify-between overflow-y-auto">
+            <div>
+                <h2 class="text-sm font-bold text-white uppercase tracking-wider mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-info text-sky-400"></i> Standard 16.3 Lab Guide
+                </h2>
+                <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                    In this lab, you will practice using the command terminal interface to browse folders, view configurations, and test connections without altering your school computer's settings.
+                </p>
+
+                <div class="space-y-4">
+                    <!-- Task 1 -->
+                    <div class="bg-slate-900 border border-slate-800 p-3.5 rounded-xl">
+                        <span class="text-[10px] text-sky-400 font-mono block mb-1">TASK 1: System Check</span>
+                        <p class="text-xs text-slate-200 font-semibold mb-2">View your IP configuration parameters.</p>
+                        <code class="block bg-slate-950 text-emerald-400 p-1.5 rounded text-[11px] font-mono select-all">ipconfig</code>
+                    </div>
+
+                    <!-- Task 2 -->
+                    <div class="bg-slate-900 border border-slate-800 p-3.5 rounded-xl">
+                        <span class="text-[10px] text-sky-400 font-mono block mb-1">TASK 2: Directory Browsing</span>
+                        <p class="text-xs text-slate-200 font-semibold mb-2">List directory assets and browse into the project folder.</p>
+                        <div class="space-y-1.5 font-mono text-[11px]">
+                            <code class="block bg-slate-950 text-emerald-400 p-1.5 rounded select-all">dir</code>
+                            <code class="block bg-slate-950 text-emerald-400 p-1.5 rounded select-all">cd projects</code>
+                            <code class="block bg-slate-950 text-emerald-400 p-1.5 rounded select-all">dir</code>
+                        </div>
+                    </div>
+
+                    <!-- Task 3 -->
+                    <div class="bg-slate-900 border border-slate-800 p-3.5 rounded-xl">
+                        <span class="text-[10px] text-sky-400 font-mono block mb-1">TASK 3: Create &amp; Write</span>
+                        <p class="text-xs text-slate-200 font-semibold mb-2">Make a new lab folder.</p>
+                        <code class="block bg-slate-950 text-emerald-400 p-1.5 rounded text-[11px] font-mono select-all">mkdir lab1</code>
+                    </div>
+
+                    <!-- Task 4 -->
+                    <div class="bg-slate-900 border border-slate-800 p-3.5 rounded-xl">
+                        <span class="text-[10px] text-sky-400 font-mono block mb-1">TASK 4: Network Diagnostic</span>
+                        <p class="text-xs text-slate-200 font-semibold mb-2">Ping a server to verify connectivity.</p>
+                        <code class="block bg-slate-950 text-emerald-400 p-1.5 rounded text-[11px] font-mono select-all">ping google.com</code>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-800">
+                <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-widest block mb-1">Reference Sheet</span>
+                <p class="text-[11px] text-slate-400 leading-normal">
+                    Type <code class="text-emerald-400 font-mono bg-slate-950 px-1 py-0.5 rounded">help</code> inside the terminal to retrieve a full list of commands.
+                </p>
+            </div>
+        </div>
+
+        <!-- Right Side: Terminal Command Screen -->
+        <div class="flex-1 bg-slate-950 flex flex-col p-6 overflow-hidden">
+            <div id="terminalScreen" class="flex-1 overflow-y-auto font-mono text-xs text-emerald-400 space-y-2 select-text no-scrollbar">
+                <p class="text-slate-500">Microsoft Windows [Version 10.0.19045]</p>
+                <p class="text-slate-500">(c) Microsoft Corporation. All rights reserved.</p>
+                <p>&nbsp;</p>
+                <div id="terminalOutput"></div>
+                <div class="flex items-center">
+                    <span id="terminalPrompt" class="text-sky-400 mr-2">C:\Users\Student></span>
+                    <input type="text" id="terminalInput" class="bg-transparent text-emerald-400 outline-none flex-1 border-none focus:ring-0 p-0 font-mono text-xs" autofocus autocomplete="off" spellcheck="false" onkeydown="handleTerminalCommand(event)">
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Script Block -->
+    <script>
+        // Simulated File System structure
+        const fs = {
+            'projects': {
+                'portfolio': {
+                    'index.html': '<h1>My Portfolio Website</h1>\n<p>Welcome to my TN CSF portfolio site!</p>',
+                    'styles.css': 'body { background-color: #f0f4f8; font-family: "Plus Jakarta Sans"; }',
+                    'assets': {
+                        'profile.png': '[Simulated Avatar Asset Data]'
+                    }
+                }
+            },
+            'documents': {
+                'network_config.txt': 'Local IP: 192.168.12.104\nGateway: 192.168.12.1\nDNS Root: 8.8.8.8',
+                'readme.txt': 'TN Standard 16.3: Create and execute a terminal sequence.'
+            }
+        };
+        let currentDir = ['C:', 'Users', 'Student'];
+
+        function handleTerminalCommand(event) {
+            if (event.key === 'Enter') {
+                const inputEl = document.getElementById('terminalInput');
+                const commandLine = inputEl.value.trim();
+                inputEl.value = '';
+
+                if (!commandLine) return;
+
+                const parts = commandLine.split(' ');
+                const command = parts[0].toLowerCase();
+                const arg = parts.slice(1).join(' ');
+
+                // Output executed command path
+                appendTerminalLine(`C:\\Users\\Student\\${currentDir.slice(2).join('\\')}> ${commandLine}`, 'text-slate-300');
+
+                switch (command) {
+                    case 'help':
+                        appendTerminalLine('Available Simulated Commands:', 'text-amber-400');
+                        appendTerminalLine('  dir             - List files and folders in the current directory', 'text-slate-300');
+                        appendTerminalLine('  cd [folder]     - Change directory path', 'text-slate-300');
+                        appendTerminalLine('  mkdir [name]    - Create a new virtual directory', 'text-slate-300');
+                        appendTerminalLine('  echo [message]  - Output message on screen', 'text-slate-300');
+                        appendTerminalLine('  ipconfig        - Display virtual networking parameters', 'text-slate-300');
+                        appendTerminalLine('  ping [host]     - Send simulated packet connection checks', 'text-slate-300');
+                        appendTerminalLine('  cls             - Clear console terminal display logs', 'text-slate-300');
+                        break;
+                    
+                    case 'cls':
+                        document.getElementById('terminalOutput').innerHTML = '';
+                        break;
+
+                    case 'dir':
+                        let currentObj = getFSNode(currentDir.slice(2));
+                        if (currentObj && typeof currentObj === 'object') {
+                            appendTerminalLine(' Directory of C:\\Users\\Student\\' + currentDir.slice(2).join('\\'), 'text-slate-400');
+                            appendTerminalLine(' <DIR>          .', 'text-sky-400');
+                            appendTerminalLine(' <DIR>          ..', 'text-sky-400');
+                            for (let key in currentObj) {
+                                if (typeof currentObj[key] === 'object') {
+                                    appendTerminalLine(` <DIR>          ${key}`, 'text-sky-400');
+                                } else {
+                                    appendTerminalLine(`                ${key} (${currentObj[key].length} bytes)`, 'text-slate-200');
+                                }
+                            }
+                        } else {
+                            appendTerminalLine('Path read error.', 'text-rose-500');
+                        }
+                        break;
+
+                    case 'cd':
+                        if (!arg || arg === '.') {
+                            // no operation
+                        } else if (arg === '..') {
+                            if (currentDir.length > 3) {
+                                currentDir.pop();
+                            } else {
+                                appendTerminalLine('Already at root user directory path.', 'text-yellow-500');
+                            }
+                        } else {
+                            let tempObj = getFSNode(currentDir.slice(2));
+                            if (tempObj && tempObj[arg] && typeof tempObj[arg] === 'object') {
+                                currentDir.push(arg);
+                            } else {
+                                appendTerminalLine(`Path specified not found: "${arg}"`, 'text-rose-500');
+                            }
+                        }
+                        document.getElementById('terminalPrompt').innerText = `C:\\Users\\Student\\${currentDir.slice(2).join('\\')}>`;
+                        break;
+
+                    case 'mkdir':
+                        if (!arg) {
+                            appendTerminalLine('Syntax Error: Command requires directory name.', 'text-rose-500');
+                        } else {
+                            let parentObj = getFSNode(currentDir.slice(2));
+                            if (parentObj && !parentObj[arg]) {
+                                parentObj[arg] = {};
+                                appendTerminalLine(`Directory created successfully: ${arg}`, 'text-emerald-400');
+                            } else {
+                                appendTerminalLine('Error: Folder directory already exists.', 'text-rose-500');
+                            }
+                        }
+                        break;
+
+                    case 'echo':
+                        appendTerminalLine(arg || 'ECHO is ON.', 'text-slate-200');
+                        break;
+
+                    case 'ipconfig':
+                        appendTerminalLine('Windows IP Configuration Properties', 'text-sky-400');
+                        appendTerminalLine('Ethernet adapter Local Area Connection:', 'text-slate-200');
+                        appendTerminalLine('   Connection-specific DNS Suffix  . : tn.schools.internal', 'text-slate-400');
+                        appendTerminalLine('   IPv4 Address. . . . . . . . . . . : 192.168.12.104', 'text-slate-200');
+                        appendTerminalLine('   Subnet Mask . . . . . . . . . . . : 255.255.255.0', 'text-slate-200');
+                        appendTerminalLine('   Default Gateway . . . . . . . . . : 192.168.12.1', 'text-slate-200');
+                        break;
+
+                    case 'ping':
+                        if (!arg) {
+                            appendTerminalLine('Syntax Error: Ping requires host IP or domain.', 'text-rose-500');
+                        } else {
+                            appendTerminalLine(`Pinging ${arg} with 32 bytes of payload packet data:`, 'text-slate-400');
+                            setTimeout(() => {
+                                appendTerminalLine(`Reply from ${arg}: bytes=32 time=12ms TTL=114`, 'text-emerald-400');
+                                setTimeout(() => {
+                                    appendTerminalLine(`Reply from ${arg}: bytes=32 time=14ms TTL=114`, 'text-emerald-400');
+                                    appendTerminalLine(`\nPing statistics for ${arg}:`, 'text-slate-200');
+                                    appendTerminalLine('    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss)', 'text-slate-200');
+                                    scrollTerminalToBottom();
+                                }, 300);
+                                scrollTerminalToBottom();
+                            }, 150);
+                        }
+                        break;
+
+                    default:
+                        appendTerminalLine(`"${command}" command is not recognized as an operable program or batch script.`, 'text-rose-500');
+                        break;
+                }
+                scrollTerminalToBottom();
+            }
+        }
+
+        function appendTerminalLine(text, cssClass = 'text-slate-300') {
+            const output = document.getElementById('terminalOutput');
+            const p = document.createElement('p');
+            p.className = cssClass + ' font-mono whitespace-pre-wrap leading-relaxed';
+            p.innerText = text;
+            output.appendChild(p);
+        }
+
+        function scrollTerminalToBottom() {
+            const screen = document.getElementById('terminalScreen');
+            screen.scrollTop = screen.scrollHeight;
+        }
+
+        function getFSNode(pathArr) {
+            let temp = fs;
+            for (let i = 0; i < pathArr.length; i++) {
+                if (temp[pathArr[i]]) {
+                    temp = temp[pathArr[i]];
+                } else {
+                    return null;
+                }
+            }
+            return temp;
+        }
+    </script>
+</body>
+</html>
